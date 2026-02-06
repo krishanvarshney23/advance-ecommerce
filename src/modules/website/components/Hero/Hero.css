@@ -1,0 +1,420 @@
+/* Hero.css - Premium Editorial Design */
+
+.hero-container {
+    height: 95vh;
+    min-height: 600px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    z-index: 1;
+}
+
+.hero-slide-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+/* Subtle overlay to ensure text readability */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.2) 0%,
+            rgba(0, 0, 0, 0.4) 100%);
+    z-index: 1;
+}
+
+.hero-image-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Content Layer */
+.hero-content-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding: 0 max(5vw, 2rem);
+    pointer-events: none;
+    /* Allow clicks to pass through to maybe other elements */
+}
+
+.hero-content-inner {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    pointer-events: auto;
+    /* Re-enable clicks for text */
+}
+
+.hero-text-block {
+    max-width: 900px;
+}
+
+/* Subtitle with decorative line */
+.hero-subtitle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.hero-subtitle-line {
+    width: 60px;
+    height: 2px;
+    background-color: #fff;
+    display: block;
+}
+
+.hero-subtitle-text {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+}
+
+/* Main Title Typography */
+.hero-main-title {
+    font-size: clamp(3rem, 7vw, 7.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 0.3em;
+}
+
+.title-word {
+    display: inline-block;
+}
+
+/* CTA Button */
+.hero-cta-wrapper {
+    margin-top: 3rem;
+}
+
+.hero-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 2.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 50px;
+    /* Pill shape */
+}
+
+.hero-cta-btn:hover {
+    background: #fff;
+    color: #000;
+    padding-right: 3rem;
+    /* Slide effect */
+}
+
+.btn-icon {
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.hero-cta-btn:hover .btn-icon {
+    transform: translateX(5px);
+}
+
+/* Bottom Controls */
+.hero-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 max(5vw, 2rem) 3rem;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+/* Progress Counter */
+.slide-counter {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: 'Courier New', Courier, monospace;
+    /* Technical font */
+    font-size: 1rem;
+    font-weight: 600;
+    pointer-events: auto;
+}
+
+.progress-bar {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #fff;
+    display: block;
+}
+
+/* Navigation Arrows */
+.nav-arrows {
+    display: flex;
+    gap: 1rem;
+    pointer-events: auto;
+}
+
+.nav-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.1);
+    border-color: #fff;
+}
+
+/* Tablet Landscape */
+@media (max-width: 1024px) {
+    .hero-container {
+        height: 85vh;
+        min-height: 550px;
+    }
+
+    .hero-content-layer {
+        padding: 0 4vw;
+    }
+
+    .hero-text-block {
+        max-width: 700px;
+    }
+
+    .hero-main-title {
+        font-size: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .hero-cta-btn {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .nav-btn {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+/* Tablet Portrait */
+@media (max-width: 768px) {
+    .hero-container {
+        height: 80vh;
+        min-height: 500px;
+    }
+
+    .hero-content-layer {
+        padding: 0 3vw;
+    }
+
+    .hero-text-block {
+        max-width: 600px;
+    }
+
+    .hero-main-title {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .hero-subtitle-wrapper {
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle-line {
+        width: 30px;
+    }
+
+    .hero-subtitle-text {
+        font-size: 0.8rem;
+    }
+
+    .hero-cta-wrapper {
+        margin-top: 2rem;
+    }
+
+    .hero-cta-btn {
+        padding: 0.9rem 1.8rem;
+        font-size: 0.95rem;
+    }
+
+    .progress-bar {
+        width: 100px;
+    }
+
+    .hero-controls {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 2rem;
+        padding: 0 3vw 2rem;
+    }
+
+    .nav-arrows {
+        align-self: flex-end;
+    }
+
+    .nav-btn {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* Mobile Large */
+@media (max-width: 600px) {
+    .hero-container {
+        height: 75vh;
+        min-height: 450px;
+    }
+
+    .hero-content-layer {
+        padding: 0 5vw;
+    }
+
+    .hero-main-title {
+        font-size: clamp(1.8rem, 8vw, 2.8rem);
+    }
+
+    .hero-subtitle-text {
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+    }
+
+    .hero-cta-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+        gap: 0.8rem;
+    }
+
+    .slide-counter {
+        font-size: 0.9rem;
+        gap: 1rem;
+    }
+
+    .progress-bar {
+        width: 80px;
+    }
+
+    .nav-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile Small */
+@media (max-width: 480px) {
+    .hero-container {
+        height: 70vh;
+        min-height: 400px;
+    }
+
+    .hero-content-layer {
+        padding: 0 4vw;
+    }
+
+    .hero-text-block {
+        max-width: 100%;
+    }
+
+    .hero-main-title {
+        font-size: clamp(1.5rem, 9vw, 2.2rem);
+        gap: 0.15em 0.25em;
+    }
+
+    .hero-subtitle-wrapper {
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .hero-subtitle-line {
+        width: 25px;
+    }
+
+    .hero-subtitle-text {
+        font-size: 0.7rem;
+    }
+
+    .hero-cta-wrapper {
+        margin-top: 1.5rem;
+    }
+
+    .hero-cta-btn {
+        padding: 0.7rem 1.3rem;
+        font-size: 0.85rem;
+        gap: 0.6rem;
+        border-radius: 40px;
+    }
+
+    .hero-controls {
+        padding: 0 4vw 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .slide-counter {
+        font-size: 0.85rem;
+        gap: 0.8rem;
+    }
+
+    .progress-bar {
+        width: 60px;
+    }
+
+    .nav-arrows {
+        gap: 0.8rem;
+    }
+
+    .nav-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 0.85rem;
+    }
+}
